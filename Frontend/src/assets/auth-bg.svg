@@ -1,0 +1,37 @@
+<svg width="1440" height="900" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0072ff;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#00c6ff;stop-opacity:0.6" />
+    </linearGradient>
+    <linearGradient id="grad2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#00c6ff;stop-opacity:0.4" />
+      <stop offset="100%" style="stop-color:#0072ff;stop-opacity:0.2" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="#f8f9fa" />
+  
+  <!-- Abstract Shapes -->
+  <circle cx="200" cy="150" r="400" fill="url(#grad1)" opacity="0.6" />
+  <circle cx="1200" cy="750" r="350" fill="url(#grad2)" opacity="0.5" />
+  
+  <!-- Decorative Elements -->
+  <path d="M0,900 L1440,900 L1440,800 C1200,850 960,830 720,790 C480,750 240,800 0,850 Z" fill="#0072ff" opacity="0.1" />
+  <path d="M0,0 L1440,0 L1440,100 C1200,50 960,70 720,110 C480,150 240,100 0,50 Z" fill="#00c6ff" opacity="0.1" />
+  
+  <!-- Dots Pattern -->
+  <g opacity="0.3">
+    <circle cx="100" cy="100" r="3" fill="#0072ff" />
+    <circle cx="150" cy="150" r="3" fill="#0072ff" />
+    <circle cx="200" cy="100" r="3" fill="#0072ff" />
+    <circle cx="250" cy="150" r="3" fill="#0072ff" />
+    <circle cx="300" cy="100" r="3" fill="#0072ff" />
+    <circle cx="1100" cy="700" r="3" fill="#00c6ff" />
+    <circle cx="1150" cy="750" r="3" fill="#00c6ff" />
+    <circle cx="1200" cy="700" r="3" fill="#00c6ff" />
+    <circle cx="1250" cy="750" r="3" fill="#00c6ff" />
+    <circle cx="1300" cy="700" r="3" fill="#00c6ff" />
+  </g>
+</svg>

@@ -1,0 +1,220 @@
+.authContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-dark) 100%);
+  padding: 20px;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.authForm {
+  background: var(--color-light);
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+  animation: slideUp 0.5s ease-out;
+  transform-origin: center;
+}
+
+.authTitle {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: var(--color-dark);
+  position: relative;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+.authTitle::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 3px;
+  background-color: var(--color-primary);
+  animation: expandWidth 0.8s ease-out forwards;
+}
+
+.inputGroup {
+  margin-bottom: 1.5rem;
+  animation: fadeIn 0.5s ease-in-out;
+  animation-fill-mode: both;
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--color-dark);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.input {
+  width: 92%;
+  padding: 0.75rem;
+  border: 1px solid var(--color-secondary-light);
+  border-radius: 5px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background-color: white;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(127, 140, 170, 0.2);
+  transform: translateY(-2px);
+}
+
+.error {
+  color: #e53e3e;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+  animation: shake 0.5s ease-in-out;
+}
+
+/* Role Selection Styles */
+.roleSelection {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 1.5rem;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.roleOption {
+  flex: 1;
+  position: relative;
+}
+
+.roleInput {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.roleLabel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 10px;
+  background-color: white;
+  border: 2px solid var(--color-secondary-light);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.roleIcon {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+  color: var(--color-primary);
+}
+
+.roleInput:checked + .roleLabel {
+  border-color: var(--color-primary);
+  background-color: rgba(127, 140, 170, 0.1);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.roleInput:focus + .roleLabel {
+  box-shadow: 0 0 0 3px rgba(127, 140, 170, 0.3);
+}
+
+/* Button Styles */
+.submitButton {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+  animation: pulse 2s infinite;
+}
+
+.submitButton:hover {
+  background-color: var(--color-primary-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.submitButton:active {
+  transform: translateY(-1px);
+}
+
+.toggleText {
+  text-align: center;
+  margin-top: 1.5rem;
+  color: var(--color-text);
+  font-size: 0.9rem;
+}
+
+.toggleLink {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.toggleLink:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes expandWidth {
+  from { width: 0; }
+  to { width: 50px; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(127, 140, 170, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(127, 140, 170, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(127, 140, 170, 0); }
+}
+
+/* Responsive Styles */
+@media (max-width: 480px) {
+  .authForm {
+    padding: 1.5rem;
+  }
+  
+  .roleSelection {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

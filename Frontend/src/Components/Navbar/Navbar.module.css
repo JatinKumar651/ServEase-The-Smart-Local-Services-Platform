@@ -1,0 +1,224 @@
+.navbar {
+  background-color: var(--primary);
+  height: 80px;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  padding: 0 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.logo {
+  color: var(--white);
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+.highlight {
+  color: var(--light);
+}
+
+.navMenu {
+  display: flex;
+  align-items: center;
+  list-style: none;
+}
+
+.navItem {
+  margin: 0 15px;
+}
+
+.navLink {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 8px 0;
+  position: relative;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--light);
+  transition: width 0.3s ease;
+}
+
+.navLink:hover {
+  color: var(--light);
+}
+
+.navLink:hover::after {
+  width: 100%;
+}
+
+.btnRegister {
+  background-color: var(--light);
+  color: var(--primary) !important;
+  padding: 8px 20px !important;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.btnRegister:hover {
+  background-color: var(--white);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btnRegister::after {
+  display: none;
+}
+
+.menuIcon {
+  display: none;
+  color: var(--white);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.userMenu {
+  position: relative;
+}
+
+.userButton {
+  background-color: var(--light);
+  color: var(--primary);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.userButton:hover {
+  background-color: var(--white);
+  transform: scale(1.1);
+}
+
+.dropdown {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  background-color: var(--white);
+  border-radius: 5px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  width: 150px;
+  z-index: 10;
+  animation: fadeIn 0.3s ease;
+}
+
+.dropdownItem {
+  display: block;
+  width: 100%;
+  padding: 10px 15px;
+  text-align: left;
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.dropdownItem:hover {
+  background-color: var(--background);
+  color: var(--secondary);
+}
+
+@media screen and (max-width: 768px) {
+  .menuIcon {
+    display: block;
+    z-index: 10;
+  }
+
+  .navMenu {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    height: 100vh;
+    background-color: var(--primary);
+    padding-top: 80px;
+    transition: all 0.5s ease;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .navMenu.active {
+    right: 0;
+  }
+
+  .navItem {
+    margin: 15px 0;
+    width: 100%;
+    text-align: center;
+  }
+
+  .navLink {
+    font-size: 1.2rem;
+    display: block;
+    padding: 10px;
+  }
+
+  .btnRegister {
+    margin-top: 10px;
+    display: inline-block;
+  }
+
+  .dropdown {
+    position: static;
+    width: 100%;
+    margin-top: 10px;
+    box-shadow: none;
+  }
+
+  .dropdownItem {
+    text-align: center;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.navIcon {
+  font-size: 1.1rem;
+  transition: transform 0.3s ease;
+}
+
+.navLink:hover .navIcon {
+  transform: translateY(-2px);
+}
